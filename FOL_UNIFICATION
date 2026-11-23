@@ -1,3 +1,4 @@
+
 def unify(x, y, subst=None):
     if subst is None:
         subst = {}
@@ -19,14 +20,16 @@ def unify(x, y, subst=None):
 
         for a, b in zip(x[1:], y[1:]):
             subst = unify(a, b, subst)
+
             if subst == "FAILURE":
                 return "FAILURE"
 
         return subst
 
+    return "FAILURE"
 
-P1 = ("Eats", "x", "Apple")    return "FAILURE"
 
+P1 = ("Eats", "x", "Apple")
 P2 = ("Eats", "Riya", "y")
 
 result = unify(P1, P2)
